@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facharztprüfung Fragen und Antworten 2027 · Prüfungssimulator</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+
+<!-- ── Access Gate ──────────────────────────────────────────────────────── -->
+<div id="access-gate">
+  <div class="gate-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="gate-card">
+    <div class="gate-logo">
+      <div class="logo-badge">FACHARZT MV</div>
+      <div class="logo-sub">Facharztprüfung Fragen und Antworten 2027</div>
+    </div>
+
+    <div class="gate-title">Facharztprüfung Fragen und Antworten 2027 · Prüfungssimulator</div>
+    <div class="gate-meta-row">
+      <div class="gate-chip">&#9998; 1000 Fragen</div>
+      <div class="gate-chip">&#9719; 20 Stunden</div>
+      <div class="gate-chip">&#10003; Zielwert: 70 %</div>
+    </div>
+
+    <div class="gate-divider"></div>
+
+    <label for="access-code-input">Zugangscode</label>
+    <div class="input-wrap">
+      <input
+        type="text"
+        id="access-code-input"
+        placeholder="Code eingeben"
+        maxlength="20"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+    <div class="error-msg" id="gate-error"></div>
+    <button class="btn-start" id="gate-submit">
+      <span>Prüfung beginnen</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 6l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="gate-footer">
+      Fallbasierte Fragen aus allen Prüfungsbereichen &bull; Klinische Fallvignetten &bull; Fortschritt wird automatisch gespeichert
+    </div>
+  </div>
+</div>
+
+<!-- ── Exam App ─────────────────────────────────────────────────────────── -->
+<div id="exam-app">
+
+  <!-- Header -->
+  <header class="exam-header">
+    <div class="brand">
+      <span class="brand-ne">Facharztprüfung Fragen und Antworten 2027</span>
+      <span class="brand-label">Simulator</span>
+    </div>
+
+    <div class="header-center">
+      <div class="progress-info">
+        <span id="progress-text">0 von 1000 beantwortet</span>
+      </div>
+    </div>
+
+    <div class="timer-block" id="timer-block">
+      <div class="timer-icon">&#9716;</div>
+      <div>
+        <div class="timer-label">Verbleibende Zeit</div>
+        <div class="timer-value" id="timer-value">20:00:00</div>
+      </div>
+    </div>
+
+    <button class="btn-submit-header" id="btn-submit-header">&#10003; Abgeben</button>
+
+    <button class="btn-map-toggle" id="btn-map-toggle" title="Fragenübersicht">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="1" width="4" height="4" rx="1" fill="currentColor"/><rect x="7" y="1" width="4" height="4" rx="1" fill="currentColor"/><rect x="13" y="1" width="4" height="4" rx="1" fill="currentColor"/><rect x="1" y="7" width="4" height="4" rx="1" fill="currentColor"/><rect x="7" y="7" width="4" height="4" rx="1" fill="currentColor"/><rect x="13" y="7" width="4" height="4" rx="1" fill="currentColor"/><rect x="1" y="13" width="4" height="4" rx="1" fill="currentColor"/><rect x="7" y="13" width="4" height="4" rx="1" fill="currentColor"/><rect x="13" y="13" width="4" height="4" rx="1" fill="currentColor"/></svg>
+      Übersicht
+    </button>
+  </header>
+
+  <!-- Mobile Question Map Overlay -->
+  <div id="mobile-map-overlay">
+    <div id="mobile-map-panel">
+      <div class="mobile-map-header">
+        <span>Fragennavigation</span>
+        <button id="mobile-map-close">&#10005;</button>
+      </div>
+      <div class="legend-row" style="padding:0 16px 10px;">
+        <div class="legend-item"><div class="legend-dot answered-d"></div> Beantwortet</div>
+        <div class="legend-item"><div class="legend-dot flagged-d"></div> Markiert</div>
+        <div class="legend-item"><div class="legend-dot current-d"></div> Aktuell</div>
+        <div class="legend-item"><div class="legend-dot unanswered-d"></div> Offen</div>
+      </div>
+      <div class="q-grid" id="q-grid-mobile"></div>
+      <button class="btn-submit-mobile" id="btn-submit-mobile">&#10003; Prüfung abgeben</button>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+
+  <!-- Body -->
+  <div class="exam-body">
+
+    <!-- Question Card -->
+    <div class="question-card">
+      <div class="q-meta">
+        <div class="q-num" id="q-num-label">Frage 1 von 1000</div>
+        <div class="q-meta-right">
+          <span class="domain-badge" id="domain-badge">Bereich</span>
+          <button class="flag-btn" id="flag-btn" title="Zur Wiederholung markieren">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2v12M3 2h8l-2 4 2 4H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="flag-label">Markieren</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="question-text" id="question-text">Wird geladen ...</div>
+
+      <ul class="options-list" id="options-list"></ul>
+
+      <div class="explanation-panel" id="explanation-panel"></div>
+
+      <div class="q-nav">
+        <button class="btn-nav btn-prev" id="btn-prev">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Zurück
+        </button>
+        <button class="btn-nav btn-next" id="btn-next">
+          Weiter
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Side Panel -->
+    <aside class="side-panel">
+      <div class="side-card">
+        <h3>Fortschritt</h3>
+        <div class="stats-grid">
+          <div class="stat-box answered-box">
+            <div class="stat-num" id="stat-answered">0</div>
+            <div class="stat-label">Beantwortet</div>
+          </div>
+          <div class="stat-box flagged-box">
+            <div class="stat-num" id="stat-flagged">0</div>
+            <div class="stat-label">Markiert</div>
+          </div>
+          <div class="stat-box remaining-box">
+            <div class="stat-num" id="stat-remaining">1000</div>
+            <div class="stat-label">Offen</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Fragennavigation</h3>
+        <div class="legend-row">
+          <div class="legend-item"><div class="legend-dot answered-d"></div> Beantwortet</div>
+          <div class="legend-item"><div class="legend-dot flagged-d"></div> Markiert</div>
+          <div class="legend-item"><div class="legend-dot current-d"></div> Aktuell</div>
+          <div class="legend-item"><div class="legend-dot unanswered-d"></div> Offen</div>
+        </div>
+        <div class="q-grid" id="q-grid"></div>
+      </div>
+
+      <div class="side-card submit-card">
+        <button class="btn-submit-side" id="btn-submit-exam">&#10003; Prüfung abgeben</button>
+        <div class="submit-note">Alle 1000 Fragen müssen beantwortet sein</div>
+      </div>
+
+      <div class="side-card tips-card">
+        <div class="tips-icon">&#128161;</div>
+        <div class="tips-text">
+          Markieren Sie Fragen zur Wiederholung. Sie können frei navigieren, Ihr Fortschritt wird automatisch gespeichert.
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ── Submit Modal ──────────────────────────────────────────────────── -->
+<div id="submit-modal-overlay">
+  <div id="submit-modal">
+    <div class="sm-icon" id="sm-icon"></div>
+    <div class="sm-title" id="sm-title"></div>
+    <div class="sm-body"  id="sm-body"></div>
+    <div class="sm-actions" id="sm-actions"></div>
+  </div>
+</div>
+
+<!-- ── Results Page ──────────────────────────────────────────────────────── -->
+<div id="results-page">
+  <div class="results-container">
+
+    <div class="results-header">
+      <div class="results-logo">FACHARZT MV</div>
+      <h1>Prüfung beendet</h1>
+      <p id="res-timeout-msg" style="display:none;" class="timeout-msg">Die Zeit ist abgelaufen. Die Prüfung wurde automatisch abgegeben.</p>
+    </div>
+
+    <div class="score-block">
+      <div class="score-card score-main" id="res-status-card">
+        <div class="sc-icon" id="res-icon">&#9733;</div>
+        <div class="sc-value" id="res-status">...</div>
+        <div class="sc-sub" id="res-sub">...</div>
+      </div>
+      <div class="score-card">
+        <div class="sc-label">Ergebnis</div>
+        <div class="sc-value" id="res-score">...</div>
+        <div class="sc-sub">Fragen richtig</div>
+      </div>
+      <div class="score-card">
+        <div class="sc-label">Prozent</div>
+        <div class="sc-value" id="res-pct">...</div>
+        <div class="sc-sub">Zielwert: 70 %</div>
+      </div>
+    </div>
+
+    <div class="domain-breakdown">
+      <h2>&#9000; Ergebnis nach Bereich</h2>
+      <div id="domain-breakdown-rows"></div>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn-results secondary" id="btn-print">&#128438; Ergebnis drucken</button>
+      <button class="btn-results primary" id="btn-reset">&#8635; Neue Prüfung</button>
+    </div>
+
+    <div class="review-controls">
+      <h2>Antworten im Überblick</h2>
+      <div class="review-filter">
+        <button class="filter-btn active" data-filter="all">Alle 1000</button>
+        <button class="filter-btn" data-filter="wrong">Nur falsche</button>
+        <button class="filter-btn" data-filter="correct">Nur richtige</button>
+      </div>
+    </div>
+    <div id="review-list"></div>
+
+  </div>
+</div>
+
+<script src="questions.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<a href="tips.html" style="position:fixed;right:12px;bottom:12px;background:#1f3a5f;color:#fff;padding:8px 14px;border-radius:20px;font:600 14px system-ui;text-decoration:none;z-index:50">Tipps und Tricks</a></body>
+</html>
