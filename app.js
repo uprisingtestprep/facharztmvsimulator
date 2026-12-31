@@ -1,9 +1,10 @@
 /* Facharztprüfung Fragen und Antworten 2027 2026, FACHARZT MV Exam Simulator */
 
 const ACCESS_CODE  = "FACHARZT9000";
-const EXAM_SECONDS = 16 * 60 * 60;
+const EXAM_QUESTIONS = 100;
+const EXAM_SECONDS = 2 * 60 * 60;
 const PASSING_PCT  = 70;
-const STORAGE_KEY  = "facharztpruefung_mv_exam_state_v1";
+const STORAGE_KEY  = "facharztpruefung_mv_exam_state_v2";
 
 let questions = [];
 let state = {
@@ -42,7 +43,7 @@ function shuffleExamQuestions() {
     console.error("QUESTIONS not found. Check questions.js is loaded.");
     return;
   }
-  const shuffledOrder = shuffleArray(base);
+  const shuffledOrder = shuffleArray(base).slice(0, EXAM_QUESTIONS);
   questions = shuffledOrder.map((q, idx) => {
     const newLetters = shuffleArray([...letters]);
     const newOptions = {};
@@ -76,6 +77,8 @@ function restoreState() {
         const elapsed = Math.floor((Date.now() - parsed.startTime) / 1000);
         parsed.timeLeft = Math.max(0, parsed.timeLeft - elapsed);
       }
+      if (!Array.isArray(parsed.questions) || parsed.questions.length !== EXAM_QUESTIONS) return;
+      questions = parsed.questions;
       Object.assign(state, parsed);
       state.startTime = Date.now();
     }
@@ -115,6 +118,7 @@ function bindGate() {
           timeLeft:  EXAM_SECONDS,
           submitted: false,
           startTime: Date.now(),
+          questions: questions,
         };
         saveState();
         showExam();
@@ -335,7 +339,7 @@ function showBlockModal(unansweredNums) {
   document.getElementById("sm-icon").textContent  = "⚠";
   document.getElementById("sm-title").textContent = `${unansweredNums.length} ${unansweredNums.length > 1 ? "Fragen" : "Frage"} unbeantwortet`;
   document.getElementById("sm-body").innerHTML = `
-    <p>Sie müssen <strong>alle 1000 Fragen</strong> beantworten, bevor Sie abgeben können. Klicken Sie unten auf eine Fragenummer, um direkt dorthin zu springen.</p>
+    <p>Sie müssen <strong>alle ${questions.length} Fragen</strong> beantworten, bevor Sie abgeben können. Klicken Sie unten auf eine Fragenummer, um direkt dorthin zu springen.</p>
     <div class="sm-q-list">
       ${unansweredNums.map(n => `<button class="sm-q-btn" data-num="${n}">F${n}</button>`).join("")}
     </div>
@@ -588,6 +592,7 @@ function resetExam() {
     timeLeft:  EXAM_SECONDS,
     submitted: false,
     startTime: Date.now(),
+    questions: questions,
   };
   allReviewItems = [];
   saveState();
